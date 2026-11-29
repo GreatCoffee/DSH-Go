@@ -7,6 +7,8 @@ kind: "package-reference"
 
 [English](README.md) | 中文
 
+**DSH-Go 项目专属插件。** 本包仅适用于 DSH-Go 便携版 DeepSeek Harness；它是 DSH-Go 项目的一部分，与 DSH-Go 同时开发，不属于上游 DeepSeek Harness 发行版。便携版是能整体搬走的绿色副本，用户需要把会话连同附件彻底删除，而不只是归档；本包在核心之外提供这一能力，而不是改在核心之内。
+
 ## 概述
 
 `dsh-go-session-delete` 是 DSH-Go 增加的插件，让人可以彻底删除会话，而不只是归档。打开会话行的 `⋯` 菜单，会在**归档会话**下方看到**删除会话**；点选后先弹确认，确认后才删除该会话的持久日志与所有归组痕迹。这一行只是界面：真正的删除经由 Workspace 导航接缝（`ctx.uiWorkspace.deleteSession`）完成——与归档一样，它会在删除当前视图后清空该视图。

@@ -7,6 +7,8 @@ kind: "package-reference"
 
 English | [中文](README.zh.md)
 
+**DSH-Go project plugin.** This package applies only to the DSH-Go portable build of DeepSeek Harness; it is part of the DSH-Go project and is developed alongside DSH-Go, not as part of the upstream DeepSeek Harness distribution. A portable build is a self-contained copy people pick up and move as one, so its users need to remove a Session and its attachments for good instead of only archiving it; this package supplies that need beside the core instead of inside it.
+
 ## Summary
 
 `dsh-go-session-delete` is the DSH-Go addition that lets a person delete a Session for good instead of archiving it. Opening a Session row's `⋯` menu shows **Delete session** directly below **Archive session**; choosing it asks for confirmation, and confirming removes the Session's durable log and every grouping trace. The row is UI only: the deletion itself is the `workspace.deleteSession` Remote owned by the Workspace Controller.

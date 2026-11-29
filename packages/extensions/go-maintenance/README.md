@@ -4,6 +4,8 @@ English | [中文](README.zh.md)
 
 <p align="center"><b>DSH-Go storage maintenance: clear the leftovers a deleted Session can leave behind.</b></p>
 
+**DSH-Go project plugin.** This package applies only to the DSH-Go portable build of DeepSeek Harness; it is part of the DSH-Go project and is developed alongside DSH-Go, not as part of the upstream DeepSeek Harness distribution. A portable build is a self-contained copy people pick up and move as one, so its users need to reclaim what expired Sessions and their attachments leave behind; this package supplies that need beside the core instead of inside it.
+
 ## Summary
 
 A Settings section that counts and clears three kinds of residue: checkpoint records no workspace references, session log directories no workspace references, and image attachments no surviving Session log mentions. Everything runs on request — a boot-time sweep would cost more the longer an installation lives, so the page's buttons drive the two Host Remotes (`goMaintenance.scan`, `goMaintenance.clean`).

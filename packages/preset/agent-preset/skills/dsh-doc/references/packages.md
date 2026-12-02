@@ -272,7 +272,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@deepseek-ai/dsh-cordis-host-runner` | yes | Dynamic package definition registry, host-half sandbox lifecycle, and invoke handler table for model-mounted dual-half packages |
 | `@deepseek-ai/dsh-creation-recommendations` | no | Create persistent removable interface plugins from explicit conversation needs |
 | `@deepseek-ai/dsh-go-maintenance` | no | DSH-Go storage maintenance: scan and clear orphan Session projections, Session directories, and attachment blobs from Settings |
-| `@deepseek-ai/dsh-go-session-delete` | no | DSH-Go permanent Session deletion: a delete entry under Archive in the Session row menu plus its confirmation dialog |
+| `@deepseek-ai/dsh-go-session-delete` | no | DSH-Go Session row actions: a delete entry under Archive in the Session row menu plus its confirmation dialog, and no hover Archive or Restore button because both stay in the row menu |
 | `@deepseek-ai/dsh-plugin-recommendations` | no | Official plugin suggestions with explicit user activation and persistent conversation decisions |
 | `@deepseek-ai/dsh-tool-cordis` | no | Read-only runtime API inspection for Harness plugin development |
 

@@ -1,7 +1,8 @@
 /**
- * DSH-Go permanent Session deletion, browser half: one entry under Archive in
- * the Session row context menu, its confirmation dialog in `shell.overlay`,
- * and the Workspace-navigation delete hop the dialog calls.
+ * DSH-Go Session row actions, browser half: one entry under Archive in the
+ * Session row context menu, its confirmation dialog in `shell.overlay`, the
+ * Workspace-navigation delete hop the dialog calls, and the empty component
+ * that keeps the built-in hover Archive/Restore button out of the row.
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 // Type-only: pulls the `ctx.uiWorkspace` Context merge (Workspace navigation).
@@ -18,13 +19,26 @@ import { DeleteSessionDialog } from './DeleteSessionDialog.tsx'
 import type { DeleteSessionInjected, DeleteSessionRequest } from './contract.ts'
 import { en, NS, zh } from './locales.ts'
 
+/** The Session row's hover action list slot, owned by the Workspace frame. */
+export const ROW_ACTION_SLOT = 'sidebar.workspaces.session.row.action'
+/** Built-in id of the hover Archive button (Restore on an archived row). */
+const ARCHIVE_ACTION_ID = 'archive'
+/** One step below the built-in rows, so the empty component wins that cell. */
+const SHADOW_PRIORITY = -1
+
+/** Draws nothing: the Archive/Restore button stays in the menus, not on hover. */
+function NoHoverArchive(): null {
+  return null
+}
+
 /** Required services: the menu ledger, the overlay slot, copy, and the Workspace navigation. */
 export const inject = ['contextMenus', 'slots', 'locale', 'uiWorkspace']
 
 /**
  * Client plugin body: register the dictionaries, contribute the delete entry
- * one order step below Archive in the Session menu, and seat the confirmation
- * dialog in the frame-wide overlay.
+ * one order step below Archive in the Session menu, keep the built-in hover
+ * Archive button out of the row, and seat the confirmation dialog in the
+ * frame-wide overlay.
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
@@ -48,6 +62,16 @@ export function apply(ctx: ClientContext): void {
       run: () => { deleteRequest.set({ sessionId: target.sessionId, displayTitle: target.displayTitle }) },
     }],
   }), 'go-session-delete: delete menu')
+
+  // Archive and Restore stay in the row menu and the ⋯ menu; the hover button
+  // beside the row is chrome this bundle keeps out of the way. The list slot
+  // picks the lowest priority per id, so an empty component at -1 outranks the
+  // built-in entry without displacing it from the ledger.
+  ctx.slots.inject(ROW_ACTION_SLOT, function* () {
+    yield ctx.slots.register({
+      name: ROW_ACTION_SLOT, id: ARCHIVE_ACTION_ID, priority: SHADOW_PRIORITY,
+    }, NoHoverArchive)
+  })
 
   const deleteSession = async (sessionId: SessionId): Promise<void> => {
     // Deletion goes through the navigation seam, not the Remote directly: a

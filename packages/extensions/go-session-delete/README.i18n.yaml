@@ -3,32 +3,35 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/extensions/go-session-delete/README.md
 /:
-  en: aeaebd56fd7895a4
-  zh: 3cdb8a781cffce63
+  en: cc309423f0c09e85
+  zh: 345b703c29aa6770
 /deepseek-ai-dsh-go-session-delete:
   en: a794b2ce16e9c5f3
   zh: fbadcb0301604e8d
 /deepseek-ai-dsh-go-session-delete/summary:
-  en: 44439f3b896eada7
-  zh: 1885851c59aa0608
+  en: d36c75819b6d6a4c
+  zh: b89fd2ff27fd9192
 /deepseek-ai-dsh-go-session-delete/table-of-contents:
-  en: 76368b6b1da79c80
-  zh: b177e94c2b067a45
+  en: 257701b6850ffbfd
+  zh: 21b77fd562232002
 /deepseek-ai-dsh-go-session-delete/use-this-package:
-  en: 9e2a4dcb2b7cbf0a
-  zh: c67289992c2eed83
+  en: 1d24adff189bb39e
+  zh: e645a7f7b7fcf555
 /deepseek-ai-dsh-go-session-delete/use-this-package/what-deletion-means:
   en: 0fa606a3bb56cb12
   zh: f67b7469dbd1667d
 /deepseek-ai-dsh-go-session-delete/understand-the-implementation:
-  en: 6520b5e9d82b0ad0
-  zh: 060a3fd9c54b418a
-/deepseek-ai-dsh-go-session-delete/model-experience:
-  en: 7b325f129e5f5cde
-  zh: da1ec10cde97d912
-/deepseek-ai-dsh-go-session-delete/known-limitations-and-deferred-work:
-  en: 6b578288112375f2
-  zh: 54a8844783f120fe
+  en: 98fbc08ab80d292b
+  zh: 0d9d778c08f59913
 /deepseek-ai-dsh-go-session-delete/dev-note:
-  en: 404722f5fde20c2c
-  zh: 9668026e084d2678
+  en: 706e050f24e5e999
+  zh: 360bdd30da8405de
+/deepseek-ai-dsh-go-session-delete/model-experience:
+  en: fe653eaa8f5f83f8
+  zh: ff7f9c34dc77d308
+/deepseek-ai-dsh-go-session-delete/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: f57cc48a1b5cbfa9
+/deepseek-ai-dsh-go-session-delete/known-limitations-and-deferred-work:
+  en: 076ea0efd9d3074c
+  zh: 73fd076149e4927d

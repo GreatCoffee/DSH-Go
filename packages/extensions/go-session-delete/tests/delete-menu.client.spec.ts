@@ -67,7 +67,7 @@ it('asks for confirmation before deleting and settles the request either way', a
   expect(b.registered.filter(entry => entry.name === 'shell.overlay')).toEqual([
     expect.objectContaining({ id: 'go-session-delete.dialog', locale: 'go-session-delete' }),
   ])
-  const dialog = b.registered[0]?.inject?.()
+  const dialog = b.registered.find(entry => entry.name === 'shell.overlay')?.inject?.()
   expect(dialog).toBeDefined()
   expect(dialog?.hooks.deleteRequest.getSnapshot()).toBeNull()
 
@@ -88,7 +88,7 @@ it('turns a refusal carried by the navigation error into a localized message', a
   const b = bench()
   await b.fiber.await()
   b.locale.setLocale('zh')
-  const dialog = b.registered[0]?.inject?.()
+  const dialog = b.registered.find(entry => entry.name === 'shell.overlay')?.inject?.()
   // Client plugin bundles share no error-class identity, so the name decides.
   b.deleteSession.mockRejectedValueOnce(Object.assign(
     new Error('workspace session deletion failed: workspace/session-active: still running'),
@@ -102,7 +102,7 @@ it('turns a missing-session refusal into a localized message', async () => {
   const b = bench()
   await b.fiber.await()
   b.locale.setLocale('zh')
-  const dialog = b.registered[0]?.inject?.()
+  const dialog = b.registered.find(entry => entry.name === 'shell.overlay')?.inject?.()
   b.deleteSession.mockRejectedValueOnce(Object.assign(
     new Error('workspace session deletion failed: session/not-found: gone'),
     { name: 'WorkspaceDeleteSessionError', rpcError: { code: 'session/not-found', message: 'gone' } },

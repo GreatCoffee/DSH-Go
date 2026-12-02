@@ -75,6 +75,8 @@ DSH-Go adds a **Delete session** row to the session row's `⋯` menu, below **Ar
 
 This row is provided by the installer's built-in bundle `@deepseek-ai/dsh-go-session-delete`, enabled by default in the `web` profile template. It is listed in the plugin manager as an optional "provided with the installer" bundle and can be turned off and on again directly in the main list; once off, the menu row disappears and saved sessions are unaffected. Bundles distributed with the program do not support "uninstall" (this is DSH's rule for every built-in bundle — a real uninstall means changing the program files); to disable one, turn it off. It has no keyboard shortcut.
 
+The same bundle also keeps the hover **Archive** button off a Session row, and **Restore** off an archived one: archiving and restoring stay in the row menu and the `⋯` menu, so no button sits beside the row. Turning the bundle off brings the button back and leaves saved sessions untouched.
+
 Host capabilities (`workspace.deleteSession` and `SessionPersistence.delete`) are core, so this bundle provides only the interface, and the host decides whether the delete succeeds. Before deleting, the host sends `workspace/session-close` to release the in-process holders still alive for that session (the Agent registry closes its log write handle), so a session you just chatted in and still have open can be deleted directly without a restart; when the release fails, the persistence backend reports the hold it cannot clear. After deletion the backend emits `session/deleted`, and the projection cache discards that session's checkpoint records accordingly, so reusing the same id later does not read stale data.
 
 ## Maintenance (cleaning up leftovers)

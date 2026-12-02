@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Delete session",
-    "description": "Adds a delete entry below Archive in the Session menu, with a permanent-deletion confirmation dialog."
+    "title": "Session row actions",
+    "description": "Adds a delete entry below Archive in the Session menu with a confirmation dialog, and keeps Archive and Restore out of the row's hover buttons so both stay in the menu."
   }
 }

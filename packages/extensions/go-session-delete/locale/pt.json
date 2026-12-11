@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Ações da linha de sessão",
+    "description": "Adiciona uma entrada de exclusão abaixo de Arquivar no menu da sessão com uma caixa de confirmação, e mantém Arquivar e Restaurar fora dos botões ao passar o mouse para que ambos fiquem no menu."
+  }
+}

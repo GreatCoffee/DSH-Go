@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Maintenance",
+    "description": "Ajoute une section Maintenance dans les Réglages qui analyse et supprime à la demande les points de contrôle de projection, les journaux de session orphelins et les pièces jointes non référencées, en écrivant une ligne d’audit par nettoyage dans le journal de l’hôte."
+  }
+}

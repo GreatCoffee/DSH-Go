@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Manutenção",
+    "description": "Adiciona uma seção Manutenção em Configurações que examina e remove sob demanda pontos de verificação de projeção, registros de sessão órfãos e anexos sem referências, gravando uma linha de auditoria por limpeza no log do Host."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sitzungszeilen-Aktionen",
+    "description": "Fügt im Sitzungsmenü unter „Archivieren“ einen Eintrag „Löschen“ mit Bestätigungsdialog hinzu und hält „Archivieren“ und „Wiederherstellen“ von den Hover-Schaltflächen der Zeile fern, damit beide im Menü bleiben."
+  }
+}

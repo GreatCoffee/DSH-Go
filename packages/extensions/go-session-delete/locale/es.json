@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Acciones de fila de sesión",
+    "description": "Añade una entrada de eliminación debajo de Archivar en el menú de la sesión con un diálogo de confirmación, y mantiene Archivar y Restaurar fuera de los botones al pasar el ratón para que ambos queden en el menú."
+  }
+}

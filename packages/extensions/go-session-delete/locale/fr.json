@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Actions de ligne de session",
+    "description": "Ajoute une entrée Supprimer sous Archiver dans le menu de la session avec une boîte de confirmation, et sort Archiver et Restaurer des boutons au survol pour que les deux restent dans le menu."
+  }
+}

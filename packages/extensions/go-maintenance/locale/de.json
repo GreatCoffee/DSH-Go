@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Wartung",
+    "description": "Fügt den Einstellungen einen Abschnitt „Wartung“ hinzu, der Projektions-Prüfpunkte, verwaiste Sitzungsprotokolle und nicht referenzierte Anhänge auf Anfrage scannt und löscht und pro Bereinigung eine Prüfzeile ins Host-Protokoll schreibt."
+  }
+}

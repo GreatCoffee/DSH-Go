@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Maintenance",
+    "description": "Adds a Maintenance section to Settings that scans and clears projection checkpoints, orphan Session logs, and unreferenced attachments on demand, writing one audit line per clean into the Host log."
+  }
+}

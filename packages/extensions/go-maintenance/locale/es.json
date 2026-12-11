@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mantenimiento",
+    "description": "Añade una sección Mantenimiento en Ajustes que analiza y elimina bajo demanda puntos de control de proyección, registros de sesión huérfanos y adjuntos sin referencias, escribiendo una línea de auditoría por limpieza en el registro del Host."
+  }
+}

@@ -31,16 +31,20 @@
 
 </details>
 
+## 开发说明
+
+宿主半边：一个 `TypertRemoteService`（`goMaintenance`），带 `@Remote('scan')` 与 `@Remote('clean')`。浏览器半边：一条 `settings.section` 注册；通过 `@deepseek-ai/dsh-api-remotes` 挂载的 `goMaintenance` 命名空间访问宿主。
+
 ## 模型体验
 
-维护页是设置分区，不含工具，也不含提示词。用户打开它时模型才会看到。
+没有，因为维护页只是设置分区，不注册工具、提示词段落或 schema；用户打开页面时模型才会读到。
+
+#### KV 缓存影响
+
+没有；本包既不组装也不发送任何 provider 请求。
 
 ## 已知限制与后续工作
 
 - 附件目前只覆盖 `attachments/v1/objects` 下的图片对象。文件块（`files/`、`file-objects/`）与请求图片缓存尚未扫描：它们的清单带着引用名，粗暴按目录清理可能误删别的会话仍在显示的文件。
 - 投影记录只计数、不计体积，清理后报告无法给出对应字节数。
 - 成本台账会刻意保留已删除会话的计费历史，这里不做改动。
-
-## 开发说明
-
-宿主半边：一个 `TypertRemoteService`（`goMaintenance`），带 `@Remote('scan')` 与 `@Remote('clean')`。浏览器半边：一条 `settings.section` 注册；通过 `@deepseek-ai/dsh-api-remotes` 挂载的 `goMaintenance` 命名空间访问宿主。

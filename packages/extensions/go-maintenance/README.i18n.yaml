@@ -14,12 +14,15 @@
 /deepseek-ai-dsh-go-maintenance/understand-the-implementation:
   en: adcd298d846f3afd
   zh: 456b5c9af88bce65
-/deepseek-ai-dsh-go-maintenance/model-experience:
-  en: 9ced199b8ac6a81f
-  zh: 29adc9a25c78c320
-/deepseek-ai-dsh-go-maintenance/known-limitations-and-deferred-work:
-  en: 5469099fc7e80114
-  zh: 00e30fd26fce4cbb
 /deepseek-ai-dsh-go-maintenance/dev-note:
   en: d6f361325e7609d8
   zh: 995ff7dbd86cc544
+/deepseek-ai-dsh-go-maintenance/model-experience:
+  en: 5d485f791266dacb
+  zh: 7870a4e0d4caca00
+/deepseek-ai-dsh-go-maintenance/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: 17a853301a14bd1e
+/deepseek-ai-dsh-go-maintenance/known-limitations-and-deferred-work:
+  en: 5469099fc7e80114
+  zh: 00e30fd26fce4cbb

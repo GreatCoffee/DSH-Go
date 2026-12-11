@@ -31,16 +31,20 @@ The page ships with the DSH-Go portable build. Like every bundle in the installa
 
 </details>
 
+## Dev Note
+
+Host half: a `TypertRemoteService` (`goMaintenance`) with `@Remote('scan')` and `@Remote('clean')`. Browser half: one `settings.section` contribution; it reaches the Host through the `goMaintenance` namespace mounted by `@deepseek-ai/dsh-api-remotes`.
+
 ## Model Experience
 
-The maintenance page is a Settings section; no tool and no prompt text belongs to it. The model sees the section only if the user opens it.
+None, as the maintenance page is a Settings section that registers no tool, prompt section, or schema; the model reads it only when the user opens the page.
+
+#### KV Cache effect
+
+None; this package neither assembles nor sends a provider request.
 
 ## Known Limitations and Deferred Work
 
 - Attachments only cover image objects under `attachments/v1/objects`. File blobs (`files/`, `file-objects/`) and request-image caches are not scanned yet: their manifests carry the referencing name, so a blind directory sweep could free a file another Session still shows.
 - Projection records are counted, not weighed; a cleared record frees no bytes the report can claim.
 - The cost ledger keeps billing history for deleted Sessions on purpose, and nothing here touches it.
-
-## Dev Note
-
-Host half: a `TypertRemoteService` (`goMaintenance`) with `@Remote('scan')` and `@Remote('clean')`. Browser half: one `settings.section` contribution; it reaches the Host through the `goMaintenance` namespace mounted by `@deepseek-ai/dsh-api-remotes`.

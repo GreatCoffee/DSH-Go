@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/extensions/go-wait-policy/README.md
+/deepseek-ai-dsh-go-wait-policy:
+  en: 22266c2e35411fee
+  zh: 4814122fa2cc26b7
+/deepseek-ai-dsh-go-wait-policy/summary:
+  en: a5ab0d930bc55afc
+  zh: f96dac9224350a2e
+/deepseek-ai-dsh-go-wait-policy/use-this-package:
+  en: a16bff66f72a83bc
+  zh: e266b6cffcd6af47
+/deepseek-ai-dsh-go-wait-policy/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-go-wait-policy/model-experience/wait-discipline-section-and-dispatch-gate:
+  en: 57d5d8620dd95416
+  zh: 8f5efde6a58f3115
+/deepseek-ai-dsh-go-wait-policy/model-experience/wait-discipline-section-and-dispatch-gate/what-the-model-sees:
+  en: 00fcca5341cd7684
+  zh: 44bcdb72833afef1
+/deepseek-ai-dsh-go-wait-policy/model-experience/wait-discipline-section-and-dispatch-gate/what-the-model-sees/wait-discipline-section:
+  en: 1dd88a01a30c7dce
+  zh: b7e2f8653a34b596
+/deepseek-ai-dsh-go-wait-policy/model-experience/wait-discipline-section-and-dispatch-gate/token-effect:
+  en: 122fed4f122c52e9
+  zh: 7d02a1e32b0747c5
+/deepseek-ai-dsh-go-wait-policy/model-experience/wait-discipline-section-and-dispatch-gate/kv-cache-effect:
+  en: af468b9a1a2850c5
+  zh: 908bc357e46acd1a
+/deepseek-ai-dsh-go-wait-policy/known-limitations-and-deferred-work:
+  en: 0d3040f1d51a3406
+  zh: 5cb74fd43b6693b2

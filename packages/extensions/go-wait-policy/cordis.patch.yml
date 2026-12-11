@@ -1,0 +1,7 @@
+# DSH-Go waiting discipline: mounts one system-prompt section that states the
+# 180-second single-wait cap, the 30-second progress-check rule, and batch
+# splitting for longer work, plus a pre-dispatch gate that refuses a tool call
+# whose own timeout argument exceeds the cap.
+- insert:
+    - id: go-wait-policy
+      name: '@deepseek-ai/dsh-go-wait-policy'

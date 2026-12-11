@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Discipline d'attente",
+    "description": "Ajoute une section au prompt système qui plafonne chaque attente à 180 secondes avec des vérifications régulières de progression, ainsi qu'une barrière d'outils qui refuse les appels demandant un délai plus long avant leur exécution."
+  }
+}

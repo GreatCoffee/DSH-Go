@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Disciplina de espera",
+    "description": "Adiciona uma seção ao prompt de sistema que limita cada espera a 180 segundos com verificações periódicas de progresso, e um portão de ferramentas que recusa chamadas que pedem um tempo limite maior antes de serem executadas."
+  }
+}

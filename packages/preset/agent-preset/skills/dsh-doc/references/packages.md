@@ -273,6 +273,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@deepseek-ai/dsh-creation-recommendations` | no | Create persistent removable interface plugins from explicit conversation needs |
 | `@deepseek-ai/dsh-go-maintenance` | no | DSH-Go storage maintenance: scan and clear orphan Session projections, Session directories, and attachment blobs from Settings |
 | `@deepseek-ai/dsh-go-session-delete` | no | DSH-Go Session row actions: a delete entry under Archive in the Session row menu plus its confirmation dialog, and no hover Archive or Restore button because both stay in the row menu |
+| `@deepseek-ai/dsh-go-wait-policy` | yes | DSH-Go waiting discipline: an absolute 180-second cap on any single wait or timeout, a 30-second progress-check rule, batch splitting for longer work, and a pre-dispatch gate that refuses a call requesting a longer wait |
 | `@deepseek-ai/dsh-plugin-recommendations` | no | Official plugin suggestions with explicit user activation and persistent conversation decisions |
 | `@deepseek-ai/dsh-tool-cordis` | no | Read-only runtime API inspection for Harness plugin development |
 

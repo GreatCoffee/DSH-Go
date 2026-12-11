@@ -12,7 +12,10 @@ export const PROFILE_TEMPLATES: Record<string, ProfileTemplate> = {
     bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-acp-app'],
   },
   web: {
-    bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', '@deepseek-ai/dsh-go-session-delete', '@deepseek-ai/dsh-go-maintenance'],
+    bundles: [
+      '@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', '@deepseek-ai/dsh-go-session-delete',
+      '@deepseek-ai/dsh-go-maintenance', '@deepseek-ai/dsh-go-wait-policy',
+    ],
   },
   headless: {
     bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-headless'],
@@ -31,6 +34,10 @@ export const PROFILE_TEMPLATES: Record<string, ProfileTemplate> = {
  */
 export const INSTALLATION_OWNED_PROFILE_TUPLES: Readonly<Record<string, readonly string[]>> = {
   headless: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', '@deepseek-ai/dsh-headless'],
+  web: [
+    '@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', '@deepseek-ai/dsh-go-session-delete',
+    '@deepseek-ai/dsh-go-maintenance',
+  ],
 }
 
 /** Bundles an earlier release shipped and the installation no longer carries; app-boot removes them from profiles. */
@@ -78,6 +85,7 @@ export const OPTIONAL_BUNDLES: readonly string[] = [
   '@deepseek-ai/dsh-deepseek-chat-import',
   '@deepseek-ai/dsh-go-session-delete',
   '@deepseek-ai/dsh-go-maintenance',
+  '@deepseek-ai/dsh-go-wait-policy',
 ]
 
 /** Public DSH release members available through the ordinary on-demand bundle installer. */

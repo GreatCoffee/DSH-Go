@@ -360,7 +360,7 @@ export interface Config {
 ## `@deepseek-ai/dsh-api-workspace-controller`
 
 - `inject`: `remoteAccess` · `typert` · `workspaceRegistry`
-- `source`: [`packages/api/workspace-controller/src/index.ts:37`](../packages/api/workspace-controller/src/index.ts)
+- `source`: [`packages/api/workspace-controller/src/index.ts:39`](../packages/api/workspace-controller/src/index.ts)
 
 ```ts config-catalog
 /** First-use directory policy for the Host account. */
@@ -1884,6 +1884,28 @@ export interface Config {
 export type Config = LocalConfig
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-fs-sandbox -->
+
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-go-wait-policy -->
+<a id="deepseek-aidsh-go-wait-policy"></a>
+
+## `@deepseek-ai/dsh-go-wait-policy`
+
+- `inject`: `systemPrompt` · `tools`
+- `source`: [`packages/extensions/go-wait-policy/src/index.ts:44`](../packages/extensions/go-wait-policy/src/index.ts)
+
+```ts config-catalog
+/** Plugin config: the cap and whether the gate enforces it. */
+export interface Config {
+  /**
+   * Longest single wait or timeout one model-chosen call may request, in
+   * milliseconds. The section text and the gate both read this value.
+   */
+  limitMs?: number
+  /** Refuse a tool call whose timeout argument exceeds {@link Config.limitMs}. */
+  enforce?: boolean
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-go-wait-policy -->
 
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-goal -->
 <a id="deepseek-aidsh-goal"></a>
@@ -3532,7 +3554,7 @@ export type SessionLogCompressionLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 
 ## `@deepseek-ai/dsh-session-persistence-jsonl`
 
-- `source`: [`packages/session/session-persistence-jsonl/src/index.ts:107`](../packages/session/session-persistence-jsonl/src/index.ts)
+- `source`: [`packages/session/session-persistence-jsonl/src/index.ts:109`](../packages/session/session-persistence-jsonl/src/index.ts)
 
 ```ts config-catalog
 /** Plugin config for the JSONL backend's root, physical encoding, and listing concurrency. */
@@ -5681,6 +5703,8 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@deepseek-ai/dsh-experimental-tool-worktree` | `tools` · `worktrees` | [`packages/experimental/tool-worktree/src/index.ts`](../packages/experimental/tool-worktree/src/index.ts) |
 | `@deepseek-ai/dsh-fs-observation-policy` | — | [`packages/fs/fs-observation-policy/src/index.ts`](../packages/fs/fs-observation-policy/src/index.ts) |
 | `@deepseek-ai/dsh-fs-ssh` | `ssh` · `sandboxPolicy` | [`packages/ssh/fs-ssh/src/index.ts`](../packages/ssh/fs-ssh/src/index.ts) |
+| `@deepseek-ai/dsh-go-maintenance` | `sessionPersistence` · `sessionProjectionCache` · `workspaceRegistry` | [`packages/extensions/go-maintenance/src/index.ts`](../packages/extensions/go-maintenance/src/index.ts) |
+| `@deepseek-ai/dsh-go-session-delete` | — | [`packages/extensions/go-session-delete/src/index.ts`](../packages/extensions/go-session-delete/src/index.ts) |
 | `@deepseek-ai/dsh-goal-round-driver` | `agents` · `goals` · `sessions` | [`packages/goal/goal-round-driver/src/index.ts`](../packages/goal/goal-round-driver/src/index.ts) |
 | `@deepseek-ai/dsh-harness-dev-context` | `systemPrompt` · `sessionProjections` · `webApp` | [`packages/context/harness-dev-context/src/index.ts`](../packages/context/harness-dev-context/src/index.ts) |
 | `@deepseek-ai/dsh-host-directory-picker-auto` | `webServer` · `connection` · `loader` | [`packages/host/directory-picker-auto/src/index.ts`](../packages/host/directory-picker-auto/src/index.ts) |

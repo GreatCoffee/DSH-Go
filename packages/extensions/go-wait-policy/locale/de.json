@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Wartezeit-Disziplin",
+    "description": "Fügt einen System-Prompt-Abschnitt hinzu, der jede einzelne Wartezeit auf 180 Sekunden begrenzt und regelmäßige Fortschrittsprüfungen verlangt, sowie eine Werkzeug-Sperre, die Aufrufe mit längerem Timeout vor der Ausführung ablehnt."
+  }
+}

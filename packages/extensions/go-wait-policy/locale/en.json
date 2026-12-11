@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Waiting discipline",
+    "description": "Adds a system-prompt section that caps every single wait at 180 seconds with periodic progress checks, and a tool gate that refuses calls requesting a longer timeout before they run."
+  }
+}

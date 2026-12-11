@@ -26,7 +26,7 @@ describe('Shipped profile templates', () => {
       web: {
         bundles: [
           '@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', '@deepseek-ai/dsh-go-session-delete',
-          '@deepseek-ai/dsh-go-maintenance',
+          '@deepseek-ai/dsh-go-maintenance', '@deepseek-ai/dsh-go-wait-policy',
         ],
       },
       headless: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-headless'] },

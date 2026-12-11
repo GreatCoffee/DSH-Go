@@ -87,6 +87,14 @@ The settings page has a **Maintenance** section, provided by the built-in bundle
 
 It works only on click and never scans at startup — the longer the installation lives, the slower a startup scan would be. Anything it cannot judge is left untouched: when one session log cannot be read, no attachment is cleaned up this run; when the persistence backend keeps no directory, no orphan directory is reported either. Every clean writes one audit line into the Host log under `logs\`. The cost ledger keeps the billing history of deleted sessions and is not part of this.
 
+## Waiting discipline (built into DSH-Go)
+
+Every Session carries a hard rule, provided by the built-in bundle `@deepseek-ai/dsh-go-wait-policy`: no single wait, timeout, or blocking call above **180 seconds**; while long work runs, check progress at least every **30 seconds**; work that needs longer is split into consecutive batches of at most 180 seconds with a progress check between batches; long commands run in the background and are collected with `job_output` instead of one blocking call.
+
+Two mechanisms keep the rule in force. A system-prompt section, ordered right after the persona prefix and ahead of every other instruction, states it to the model. A `tools/pre-execute` gate inspects each call's `timeoutMs` or `timeout_ms`: a call that asks for a longer budget is refused before it runs, and the refusal tells the model to batch the work or start it in the background. One setting drives both — `limitMs`, default `180000` — so the text and the gate cannot drift apart; `enforce: false` keeps the text and drops the gate.
+
+Like every bundle in the installation, it can be turned off in the plugin manager and turned back on without a restart.
+
 ## Credentials
 
 `portable\dsh-home\.credentials.yaml` is plaintext and moves with the directory, so a new machine needs no new login. Delete it before sharing, uploading, or committing.

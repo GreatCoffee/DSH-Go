@@ -1,7 +1,7 @@
 {
   "name": "@deepseek-ai/dsh-go-session-delete",
   "description": "DSH-Go Session row actions: a delete entry under Archive in the Session row menu plus its confirmation dialog, and no hover Archive or Restore button because both stay in the row menu",
-  "version": "0.2.3-alpha.2",
+  "version": "0.3.0-rc.1",
   "author": "DSH-Go project",
   "publishConfig": {
     "access": "public"

@@ -44,6 +44,10 @@ New-Item -ItemType Directory -Force -Path (Split-Path $output) | Out-Null
 & robocopy $unpacked $output /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "robocopy failed with exit code $LASTEXITCODE" }
 
+# Native debug symbols embed the builder's toolchain paths; a portable build ships none.
+Get-ChildItem (Join-Path $output 'resources') -Recurse -Filter *.pdb -File -ErrorAction SilentlyContinue |
+  Remove-Item -Force
+
 foreach ($directory in 'dsh-home', 'user-data', 'workspace', 'cache', 'config', 'state', 'logs', 'temp') {
   New-Item -ItemType Directory -Force -Path (Join-Path $output "portable/$directory") | Out-Null
 }

@@ -1,6 +1,6 @@
 /** Package-private contract shared by the Session menu entry and its overlay dialog. */
 
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots'
+import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 
 /** One confirmation the menu asked for; held until the dialog consumes or cancels it. */

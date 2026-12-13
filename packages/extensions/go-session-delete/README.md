@@ -1,6 +1,6 @@
 ---
 description: "DSH-Go Session row actions: one Session-menu row under Archive with its confirmation dialog, and no hover Archive or Restore button."
-kind: "package-reference"
+kind: "package-bundle"
 ---
 
 # @deepseek-ai/dsh-go-session-delete

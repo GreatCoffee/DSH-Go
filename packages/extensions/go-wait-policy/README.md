@@ -1,3 +1,8 @@
+---
+description: "DSH-Go waiting discipline: a system-prompt section that states the three-minute cap and the thirty-second progress check, and a dispatch gate that refuses a call above the cap."
+kind: "package-bundle"
+---
+
 # @deepseek-ai/dsh-go-wait-policy
 
 English | [中文](README.zh.md)
@@ -9,6 +14,13 @@ English | [中文](README.zh.md)
 ## Summary
 
 The row contributes a `deployment:wait-policy` system-prompt section, ordered right after the persona prefix, stating the hard rule: no single wait above 180 seconds, a progress check every 30 seconds, longer work split into 180-second batches, and background execution with `job_output`. A `tools/pre-execute` gate denies any call whose `timeoutMs` or `timeout_ms` exceeds the cap before it runs. One `limitMs` feeds both text and gate; `enforce: false` keeps the text and drops the gate.
+
+## Table of Contents
+
+- [Use this package](#use-this-package)
+- [Model Experience](#model-experience)
+- [Dev Note](#dev-note)
+- [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
 
 ## Use this package
 
@@ -22,6 +34,10 @@ Override the cap or the gate from a profile patch:
     limitMs: 120000
     enforce: true
 ```
+
+## Dev Note
+
+The rule sits in two places because a prompt section is not enforcement: the section states the budget, and the `tools/pre-execute` gate rejects a call above it before the call runs, so a model that skips the prose still cannot start the wait. Both read one `limitMs`, and the section text is derived from it, so a profile that lowers the cap changes the text and the gate together.
 
 ## Model Experience
 

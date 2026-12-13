@@ -4,9 +4,9 @@
  * runs on its own — a long-lived install would pay for a scan on every start,
  * so the user asks for one here.
  */
-import { useState } from 'react'
-import { Button } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { useCallback, useState } from 'react'
+import { Button } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { MaintenanceInjected, MaintenanceReport, MaintenanceTarget } from './contract.ts'
 import styles from './MaintenanceSection.module.css'
 
@@ -77,25 +77,32 @@ export function MaintenanceSection({ t, scan, clean }: MaintenanceSectionProps) 
     report === undefined
       ? []
       : [
-          {
-            target: 'projections',
-            title: t('projections.title'),
-            description: t('projections.description'),
-            amount: t('count.records', { count: report.projections.count }),
-          },
-          {
-            target: 'sessions',
-            title: t('sessions.title'),
-            description: t('sessions.description'),
-            amount: `${t('count.records', { count: report.sessions.count })} · ${formatBytes(t, report.sessions.bytes)}`,
-          },
-          {
-            target: 'attachments',
-            title: t('attachments.title'),
-            description: t('attachments.description'),
-            amount: `${t('count.records', { count: report.attachments.count })} · ${formatBytes(t, report.attachments.bytes)}`,
-          },
-        ]
+        {
+          target: 'projections',
+          title: t('projections.title'),
+          description: t('projections.description'),
+          amount: t('count.records', { count: report.projections.count }),
+        },
+        {
+          target: 'sessions',
+          title: t('sessions.title'),
+          description: t('sessions.description'),
+          amount: `${t('count.records', { count: report.sessions.count })} · ${formatBytes(t, report.sessions.bytes)}`,
+        },
+        {
+          target: 'attachments',
+          title: t('attachments.title'),
+          description: t('attachments.description'),
+          amount: `${t('count.records', { count: report.attachments.count })} · ${formatBytes(t, report.attachments.bytes)}`,
+        },
+      ]
+
+  const onScanClick = useCallback(() => { void runScan() }, [runScan])
+  const onCleanAllClick = useCallback(() => { void runClean('all') }, [runClean])
+  const makeCleanHandler = useCallback(
+    (target: MaintenanceTarget) => () => { void runClean(target) },
+    [runClean],
+  )
 
   const empty = report !== undefined
     && report.projections.count === 0
@@ -110,13 +117,13 @@ export function MaintenanceSection({ t, scan, clean }: MaintenanceSectionProps) 
           <p className={styles.description}>{t('description')}</p>
         </div>
         <div className={styles.actions}>
-          <Button variant="outline" disabled={pending !== undefined} onClick={() => { void runScan() }}>
+          <Button variant="outline" disabled={pending !== undefined} onClick={onScanClick}>
             {pending === 'scan' ? t('scanning') : t('scan')}
           </Button>
           <Button
             variant="outline"
             disabled={pending !== undefined || report === undefined || empty}
-            onClick={() => { void runClean('all') }}
+            onClick={onCleanAllClick}
           >
             {pending === 'all' ? t('cleaning') : t('cleanAll')}
           </Button>
@@ -139,7 +146,7 @@ export function MaintenanceSection({ t, scan, clean }: MaintenanceSectionProps) 
                   <Button
                     variant="outline"
                     disabled={pending !== undefined}
-                    onClick={() => { void runClean(row.target) }}
+                    onClick={makeCleanHandler(row.target)}
                   >
                     {pending === row.target ? t('cleaning') : t('clean')}
                   </Button>

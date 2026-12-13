@@ -1,3 +1,8 @@
+---
+description: "DSH-Go 存储维护：设置页里统计并清理会话残留的分区——孤立的投影缓存检查点、孤立的会话日志目录，以及无人引用的图片附件。"
+kind: "package-bundle"
+---
+
 # @deepseek-ai/dsh-go-maintenance
 
 [English](README.md) | 中文
@@ -6,18 +11,28 @@
 
 **DSH-Go 项目专属插件。** 本包仅适用于 DSH-Go 便携版 DeepSeek Harness；它是 DSH-Go 项目的一部分，与 DSH-Go 同时开发，不属于上游 DeepSeek Harness 发行版。便携版是能整体搬走的绿色副本，用户需要回收过期会话及其附件留下的残留；本包在核心之外提供这一能力，而不是改在核心之内。
 
-## 概要
+## 概述
 
 设置页里的一个分区，统计并清理三类残留：已不再被任何工作区引用的投影缓存检查点、不再被任何工作区引用的会话日志目录、以及没有任何会话日志引用的图片附件。全部按需执行——每次启动都扫一遍，装得越久越慢，所以这里由按钮驱动宿主端的两个 Remote（`goMaintenance.scan`、`goMaintenance.clean`）。
 
 不做猜测。某一类如果无法确证，就报告为空：会话日志读不出来、或持久化后端根本不落目录，都宁可不清，也不释放别的会话还可能需要的数据。
 
+## 目录
+
+- [使用本包](#use-this-package)
+- [实现说明](#understand-the-implementation)
+- [开发备注](#dev-note)
+- [模型体验](#model-experience)
+- [已知限制与后续工作](#known-limitations-and-deferred-work)
+
+<a id="use-this-package"></a>
 ## 使用本包
 
 打开**设置 → 维护**，点**扫描**，再单独清理某一行或全部清理。每行显示清理能回收多少；清理后会重新扫描，让数字与磁盘一致。
 
 本页随 DSH-Go 便携版一起提供。和安装包里的其他 bundle 一样，它能在插件管理器里关闭，重新开启不需要重启宿主。
 
+<a id="understand-the-implementation"></a>
 ## 实现说明
 
 <details>
@@ -31,10 +46,12 @@
 
 </details>
 
-## 开发说明
+<a id="dev-note"></a>
+## 开发备注
 
 宿主半边：一个 `TypertRemoteService`（`goMaintenance`），带 `@Remote('scan')` 与 `@Remote('clean')`。浏览器半边：一条 `settings.section` 注册；通过 `@deepseek-ai/dsh-api-remotes` 挂载的 `goMaintenance` 命名空间访问宿主。
 
+<a id="model-experience"></a>
 ## 模型体验
 
 没有，因为维护页只是设置分区，不注册工具、提示词段落或 schema；用户打开页面时模型才会读到。
@@ -43,6 +60,7 @@
 
 没有；本包既不组装也不发送任何 provider 请求。
 
+<a id="known-limitations-and-deferred-work"></a>
 ## 已知限制与后续工作
 
 - 附件目前只覆盖 `attachments/v1/objects` 下的图片对象。文件块（`files/`、`file-objects/`）与请求图片缓存尚未扫描：它们的清单带着引用名，粗暴按目录清理可能误删别的会话仍在显示的文件。

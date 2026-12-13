@@ -29,7 +29,7 @@ export const zh = {
 /** Translation keys owned by the go-maintenance namespace. */
 export type GoMaintenanceKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** DSH-Go maintenance copy. */
     'go-maintenance': GoMaintenanceKey

@@ -1,3 +1,8 @@
+---
+description: "DSH-Go storage maintenance: the Settings section that scans and clears Session residue — orphaned checkpoints, orphaned log directories, and unreferenced image attachments."
+kind: "package-bundle"
+---
+
 # @deepseek-ai/dsh-go-maintenance
 
 English | [中文](README.zh.md)
@@ -11,6 +16,14 @@ English | [中文](README.zh.md)
 A Settings section that counts and clears three kinds of residue: checkpoint records no workspace references, session log directories no workspace references, and image attachments no surviving Session log mentions. Everything runs on request — a boot-time sweep would cost more the longer an installation lives, so the page's buttons drive the two Host Remotes (`goMaintenance.scan`, `goMaintenance.clean`).
 
 Nothing is guessed. A category whose truth cannot be established stays empty: an unreadable Session log, or a persistence backend that keeps no directory, reports no orphan rather than freeing data another Session may still need.
+
+## Table of Contents
+
+- [Use this package](#use-this-package)
+- [Understand the implementation](#understand-the-implementation)
+- [Dev Note](#dev-note)
+- [Model Experience](#model-experience)
+- [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
 
 ## Use this package
 

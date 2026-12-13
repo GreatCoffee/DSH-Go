@@ -13,7 +13,18 @@ const organizationUrl = new RegExp(`\\bgithub\\.com/${organization}(?![a-z0-9-])
 const kitRepositoryUrl = new RegExp(`\\bgithub\\.com/${organization}/libreoffice-kit(?:\\.git)?(?=/|[^a-zA-Z0-9_.-]|$)`, 'g')
 // Decimal-only tokens collide with sizes, counts, and version components; see docs/AGENTS.md#repository-references.
 const commitCandidate = /(?<![a-z0-9])(?=[\da-f]{0,39}[a-f])[\da-f]{7,40}(?![a-z0-9])/gi
-const excludedPrefixes = ['vendor/', '.agents/notes/archived/']
+// DSH-Go fork: a portable build id (`go-<commit>`) is this fork's own release tag, not a reference to an upstream commit;
+// the portable documentation, its tests, and the build fixtures below cite those tags.
+const excludedPrefixes = [
+  'vendor/',
+  '.agents/notes/archived/',
+  'README.md',
+  'README.zh.md',
+  'docs/portable/',
+  'apps/desktop/tests/portable.spec.ts',
+  'apps/desktop/tests/preload-app.spec.ts',
+  'packages/client/ui-settings-general/tests/components.client.spec.tsx',
+]
 const gitOutputLimit = 64 * 1024 * 1024
 // One 41-byte line per object; 1.2 million objects produce about 49 MiB.
 const objectListingLimit = 1024 * 1024 * 1024

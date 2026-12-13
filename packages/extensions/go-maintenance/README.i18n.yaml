@@ -2,27 +2,33 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/extensions/go-maintenance/README.md
+/:
+  en: 97ceb1a484ff03f6
+  zh: 95e67a4a79ad33d5
 /deepseek-ai-dsh-go-maintenance:
   en: 5281693d3e8eb206
   zh: 8f5b87114abe3cc6
 /deepseek-ai-dsh-go-maintenance/summary:
   en: 89e41d9422d2b0b8
-  zh: abb478e0dab81d80
+  zh: 64f93af8b9ecd11d
+/deepseek-ai-dsh-go-maintenance/table-of-contents:
+  en: 3a04aa72d8dd534e
+  zh: 28d5c18ef5e58793
 /deepseek-ai-dsh-go-maintenance/use-this-package:
   en: 6206cf9c867909e5
-  zh: 63e125d82088b654
+  zh: 2ac671f9dd53986b
 /deepseek-ai-dsh-go-maintenance/understand-the-implementation:
   en: adcd298d846f3afd
-  zh: 456b5c9af88bce65
+  zh: b975772c5622785e
 /deepseek-ai-dsh-go-maintenance/dev-note:
   en: d6f361325e7609d8
-  zh: 995ff7dbd86cc544
+  zh: af5fbbaa6e2ceaf6
 /deepseek-ai-dsh-go-maintenance/model-experience:
   en: 5d485f791266dacb
   zh: 7870a4e0d4caca00
 /deepseek-ai-dsh-go-maintenance/model-experience/kv-cache-effect:
   en: ca75c51c89c2c9b0
-  zh: 17a853301a14bd1e
+  zh: d7130ac3735a5872
 /deepseek-ai-dsh-go-maintenance/known-limitations-and-deferred-work:
   en: 5469099fc7e80114
   zh: 00e30fd26fce4cbb

@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/extensions/go-session-delete/README.md
 /:
-  en: cc309423f0c09e85
-  zh: 345b703c29aa6770
+  en: aec252a2277e720c
+  zh: 8e486629a985a642
 /deepseek-ai-dsh-go-session-delete:
   en: a794b2ce16e9c5f3
   zh: fbadcb0301604e8d
@@ -25,7 +25,7 @@
   zh: 0d9d778c08f59913
 /deepseek-ai-dsh-go-session-delete/dev-note:
   en: 706e050f24e5e999
-  zh: 360bdd30da8405de
+  zh: bb6d92bad55f33e7
 /deepseek-ai-dsh-go-session-delete/model-experience:
   en: fe653eaa8f5f83f8
   zh: ff7f9c34dc77d308

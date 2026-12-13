@@ -18,7 +18,7 @@ export const zh = {
 /** Translation keys owned by the go-session-delete namespace. */
 export type GoSessionDeleteKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** DSH-Go permanent Session deletion copy. */
     'go-session-delete': GoSessionDeleteKey

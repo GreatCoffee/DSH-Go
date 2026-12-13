@@ -12,10 +12,10 @@
 
 | 项目 | 值 |
 |---|---|
-| 上游 | `deepseek-ai/deepseek-harness`（MIT），当前基线提交 `4b399c39a6`（即 `dsh-v0.2.3-alpha.2`，同时是 `upstream/master`），产品版本 `0.2.3-alpha.2` |
+| 上游 | `deepseek-ai/deepseek-harness`（MIT），当前基线提交 `bb6cdc3826`（标签 `dsh-v0.3.0-rc.1`，同时是 `upstream/master`），产品版本 `0.3.0-rc.1` |
 | 本仓库 | `GreatCoffee/DSH-Go`（公开），`master` |
-| 最近构建提交 | `58866faf3d`（2026-12-11 构建并已本地安装：并入等待纪律 bundle，三枚 fork 自带 bundle 齐全；更早的 `81cdd50973` 让便携版跳过厂商强制更新浮层，`bd921f539f` 把 fork 扩展适配到 0.2.3-alpha.2 的发布门禁） |
-| 最近发布 | `https://github.com/GreatCoffee/DSH-Go/releases/tag/go-81cdd50973` —— 0.2.3-alpha.2 的构建；资产为 `DSH-Go-81cdd50973-win-x64-portable.zip`（416 MB）及其 `.sha256` |
+| 最近构建提交 | `23d53f5a43`（2026-12-13 合并 rc.1 后构建并发布：3 个 fork 扩展包版本对齐 `0.3.0-rc.1`，便携产物剔除原生 `.pdb`；构建需要 .NET SDK 10 编译 `cua-windows` 原生助手，且 PATH 中 `C:\Windows\System32	ar.exe` 必须排在 Git 自带 GNU tar 之前——Windows 版 GNU tar 会把 `D:\...` 当成远程主机而报 `Cannot connect to D:`） |
+| 最近发布 | `https://github.com/GreatCoffee/DSH-Go/releases/tag/go-23d53f5a43` —— 0.3.0-rc.1 的构建；资产为 `DSH-Go-23d53f5a43-win-x64-portable.zip`（429 MB，解压 1,174 MB）及其 `.sha256`（`3ac993c91e345acf168eed32a0b0f844eb4914a9d5d61542c0ef8f9f709ab67d`） |
 | 安装目录 | `D:\Documents\Softwares\DSH-Go` |
 | 活动工作区 | `D:\Documents\Softwares\DSH-Go\portable\workspace\DSH-Portable`（仓库在 `...\dsh-go`） |
 | 已装插件 | `billion-context@0.1.216`、`dsh-connect-workbuddy@5.31.2`、`dsh-context@0.87.1`、`dsh-cost-meter@^1.9.57`、`dsh-gitbash-shell@0.55.1`、`dsh-ui-scale@^0.1.5`（均在 profile bundles 里启用；`dsh-ops` 已移除） |

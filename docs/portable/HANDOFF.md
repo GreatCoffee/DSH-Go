@@ -12,10 +12,10 @@ No single wait, timeout, or blocking call may exceed 180 seconds, and progress m
 
 | Item | Value |
 |---|---|
-| Upstream | `deepseek-ai/deepseek-harness` (MIT), current baseline commit `4b399c39a6` (`dsh-v0.2.3-alpha.2`, which is also `upstream/master`), product version `0.2.3-alpha.2` |
+| Upstream | `deepseek-ai/deepseek-harness` (MIT), current baseline commit `bb6cdc3826` (tag `dsh-v0.3.0-rc.1`, which is also `upstream/master`), product version `0.3.0-rc.1` |
 | This repository | `GreatCoffee/DSH-Go` (public), `master` |
-| Latest build commit | `58866faf3d` (built and installed locally on 2026-12-11: it brings in the waiting-discipline bundle, so all three fork bundles ship; the earlier `81cdd50973` made portable builds skip the vendor mandatory-update overlay, and `bd921f539f` adapted the fork extensions to the 0.2.3-alpha.2 release gates) |
-| Latest release | `https://github.com/GreatCoffee/DSH-Go/releases/tag/go-81cdd50973` — the 0.2.3-alpha.2 build; the asset is `DSH-Go-81cdd50973-win-x64-portable.zip` (416 MB) with a `.sha256` beside it |
+| Latest build commit | `23d53f5a43` (built and released on 2026-12-13 after the rc.1 merge: the three fork extensions align on version `0.3.0-rc.1` and the portable dist drops native `.pdb` files; the build needs .NET SDK 10 for the `cua-windows` native helper, and `C:\Windows\System32	ar.exe` must precede Git's GNU tar on PATH — the Windows GNU tar reads `D:\...` as a remote host and fails with `Cannot connect to D:`) |
+| Latest release | `https://github.com/GreatCoffee/DSH-Go/releases/tag/go-23d53f5a43` — the 0.3.0-rc.1 build; the asset is `DSH-Go-23d53f5a43-win-x64-portable.zip` (429 MB, 1,174 MB unpacked) with a `.sha256` beside it (`3ac993c91e345acf168eed32a0b0f844eb4914a9d5d61542c0ef8f9f709ab67d`) |
 | Install directory | `D:\Documents\Softwares\DSH-Go` |
 | Active workspace | `D:\Documents\Softwares\DSH-Go\portable\workspace\DSH-Portable` (the repository is in `...\dsh-go`) |
 | Installed plugins | `billion-context@0.1.216`, `dsh-connect-workbuddy@5.31.2`, `dsh-context@0.87.1`, `dsh-cost-meter@^1.9.57`, `dsh-gitbash-shell@0.55.1`, `dsh-ui-scale@^0.1.5` (all enabled in profile bundles; `dsh-ops` is gone) |

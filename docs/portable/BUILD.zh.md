@@ -16,9 +16,10 @@
 | Python | 3.12+（Office 转换运行时打包用） | `python --version` |
 | Visual C++ 生成工具 | VS 2022 BuildTools 的 `VCTools` 工作负载（含 Windows SDK） | `vswhere -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64` |
 | 磁盘 | ≥ 12 GB 可用（依赖 + 构建产物 + 运行时） | — |
+| .NET SDK | 10.0（`cua-windows` 原生助手用 `dotnet publish` 构建） | `dotnet --list-sdks` 列出 10.x |
 | 网络 | `registry.npmjs.org`、`nodejs.org`、GitHub Releases（Electron 与 Node 运行时） | — |
 
-`tar` 用系统自带的 `C:\Windows\System32\tar.exe` 即可。
+`tar` 用系统自带的 `C:\Windows\System32\tar.exe`；Git Bash 的 GNU tar 若排在 PATH 前面，会把 `D:\...` 当成远程主机并报 `Cannot connect to D:`，构建前先让系统 tar 优先。
 
 ## 1. 安装工具链（管理员）
 
@@ -26,7 +27,11 @@
 # PowerShell 7
 winget install --id Microsoft.PowerShell --exact --accept-package-agreements --accept-source-agreements
 
-# Visual Studio 2022 生成工具 + C++ 工作负载（约 4–6 GB）
+# .NET SDK 10 (cua-windows native helper)
+winget install --id Microsoft.DotNet.SDK.10 --exact `
+  --accept-package-agreements --accept-source-agreements
+
+# Visual Studio 2022 Build Tools with the C++ workload (about 4-6 GB)
 winget install --id Microsoft.VisualStudio.2022.BuildTools --exact `
   --accept-package-agreements --accept-source-agreements `
   --override "--quiet --wait --norestart --nocache --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"

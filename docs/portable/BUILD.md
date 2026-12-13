@@ -16,9 +16,10 @@ This document is a from-scratch build guide: install the toolchain on a clean Wi
 | Python | 3.12+ (used to bundle the Office conversion runtime) | `python --version` |
 | Visual C++ Build Tools | the `VCTools` workload of VS 2022 BuildTools (including the Windows SDK) | `vswhere -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64` |
 | Disk | ≥ 12 GB free (dependencies + build artifacts + runtime) | — |
+| .NET SDK | 10.0 (the `cua-windows` native helper is built with `dotnet publish`) | `dotnet --list-sdks` lists 10.x |
 | Network | `registry.npmjs.org`, `nodejs.org`, GitHub Releases (Electron and Node runtimes) | — |
 
-`tar` can be the system's own `C:\Windows\System32\tar.exe`.
+`tar` can be the system's own `C:\Windows\System32\tar.exe`; Git Bash's GNU tar ahead of it on PATH reads `D:\...` as a remote host and fails with `Cannot connect to D:`, so keep the system tar first.
 
 ## 1. Install the toolchain (administrator)
 
@@ -26,7 +27,11 @@ This document is a from-scratch build guide: install the toolchain on a clean Wi
 # PowerShell 7
 winget install --id Microsoft.PowerShell --exact --accept-package-agreements --accept-source-agreements
 
-# Visual Studio 2022 生成工具 + C++ 工作负载（约 4–6 GB）
+# .NET SDK 10 (cua-windows native helper)
+winget install --id Microsoft.DotNet.SDK.10 --exact `
+  --accept-package-agreements --accept-source-agreements
+
+# Visual Studio 2022 Build Tools with the C++ workload (about 4-6 GB)
 winget install --id Microsoft.VisualStudio.2022.BuildTools --exact `
   --accept-package-agreements --accept-source-agreements `
   --override "--quiet --wait --norestart --nocache --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"

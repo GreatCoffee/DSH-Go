@@ -1,5 +1,5 @@
 ---
-description: "DSH-Go 等待纪律：一个系统提示段，规定每次等待不超过三分钟、每三十秒检查一次进度，以及一个在调用前拒绝超限等待的派发闸门。"
+description: "DSH-Go 等待纪律：一个系统提示段，规定等待上限与进度检查节奏，以及一个在调用前拒绝超限等待的派发闸门。上限、检查开关与检查间隔都在插件页上实时设置。"
 kind: "package-bundle"
 ---
 
@@ -7,13 +7,13 @@ kind: "package-bundle"
 
 [English](README.md) | 中文
 
-<p align="center"><b>DSH-Go 等待纪律：单次等待不超过三分钟，每三十秒检查一次进度。</b></p>
+<p align="center"><b>DSH-Go 等待纪律：默认单次等待不超过三分钟，每三十秒检查一次进度——两者都在插件页上设置。</b></p>
 
 **DSH-Go 项目插件。** 本包只适用于 DeepSeek Harness 的 DSH-Go 便携构建；它是 DSH-Go 项目的一部分，随 DSH-Go 一起开发，不属于上游 DeepSeek Harness 发行版。便携构建所配的模型在短上下文中会丢掉长段文字规则，所以等待预算放在能被强制执行的地方——核心之外的提示段与派发闸门，而不是核心内部。
 
 ## 概述
 
-本行贡献一个 `deployment:wait-policy` 系统提示段，紧跟在 persona 前缀之后，写明硬性规则：单次等待不超过 180 秒；至少每 30 秒检查一次进度；更久的工作拆成每批 180 秒；用 `job_output` 后台执行。一个 `tools/pre-execute` 闸门在调用执行前拒绝 `timeoutMs` 或 `timeout_ms` 超过上限的请求。同一个 `limitMs` 同时供文字与闸门使用；`enforce: false` 保留文字、去掉闸门。
+本行贡献一个 `deployment:wait-policy` 系统提示段，紧跟在 persona 前缀之后，写明硬性规则：单次等待不超过上限（默认 180 秒）；至少每 30 秒检查一次进度；更久的工作拆成每批上限时长；用 `job_output` 后台执行。一个 `tools/pre-execute` 闸门在调用执行前拒绝 `timeoutMs` 或 `timeout_ms` 超过上限的请求。四个实时设置共同驱动文字与闸门：`limitMs`、`progressCheck`、`progressIntervalMs`、`enforce`。
 
 ## 目录
 
@@ -27,19 +27,21 @@ kind: "package-bundle"
 
 本 bundle 内置在 DSH-Go 便携安装中。与安装里的其他 bundle 一样，可在插件管理器中关闭；重新打开不需要重启 Host。
 
-在 profile patch 中覆盖上限或闸门：
+在插件管理器中打开本插件的页面即可编辑配置：最长允许等待（`limitMs`，默认 180000 毫秒）、定时进度检查（`progressCheck`，默认开）、检查间隔（`progressIntervalMs`，默认 30000 毫秒），以及闸门是否强制上限（`enforce`，默认开）。改动立即作用于运行中的行，无需重载、无需重启。同样的值也可以写进 profile patch 作为初始值：
 
 ```yaml
 - id: go-wait-policy
   config:
     limitMs: 120000
+    progressCheck: true
+    progressIntervalMs: 30000
     enforce: true
 ```
 
 <a id="dev-note"></a>
 ## 开发备注
 
-这条规则放在两处，因为提示段本身不是强制手段：提示段说明预算，`tools/pre-execute` 闸门在调用真正执行前拒绝超限的调用，因此跳过说明的模型也同样无法发起该等待。两者读同一个 `limitMs`，提示文字由它生成，所以配置调低上限时，文字与闸门一起改变。
+这条规则放在两处，因为提示段本身不是强制手段：提示段说明预算，`tools/pre-execute` 闸门在调用真正执行前拒绝超限的调用，因此跳过说明的模型也同样无法发起该等待。两者读同一个 `limitMs`，提示文字由它生成，所以配置调低上限时，文字与闸门一起改变。每个开关都是 volatile schema 字段——这既让插件页生成配置表单，也让改动无需重载行即可送达运行中的实例。
 
 <a id="model-experience"></a>
 ## 模型体验
@@ -72,5 +74,5 @@ Wait discipline (hard rule):
 <a id="known-limitations-and-deferred-work"></a>
 ## 已知限制与待办
 
-- 30 秒进度检查只是规定，不是强制；只有超时上限是机械执行的。
+- 定时进度检查只是规定，不是强制；只有超时上限是机械执行的。
 - 闸门只读 `timeoutMs` 与 `timeout_ms`。没有超时参数就会阻塞的工具、或自带长预算的私有执行器，只靠文字约束。

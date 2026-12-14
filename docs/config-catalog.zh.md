@@ -2370,18 +2370,23 @@ export type Config = LocalConfig
 ## `@deepseek-ai/dsh-go-wait-policy`
 
 - `inject`: `systemPrompt` · `tools`
-- `source`: [`packages/extensions/go-wait-policy/src/index.ts:44`](../packages/extensions/go-wait-policy/src/index.ts)
+- `refs`: `Volatile` (`@deepseek-ai/cordis`)
+- `source`: [`packages/extensions/go-wait-policy/src/index.ts:50`](../packages/extensions/go-wait-policy/src/index.ts)
 
 ```ts config-catalog
-/** Plugin config: the cap and whether the gate enforces it. */
+/** Plugin config: every field is live-editable from the plugin page. */
 export interface Config {
   /**
    * Longest single wait or timeout one model-chosen call may request, in
    * milliseconds. The section text and the gate both read this value.
    */
-  limitMs?: number
+  limitMs?: Volatile<number>
+  /** Whether the progress-check rule is stated in the section. */
+  progressCheck?: Volatile<boolean>
+  /** Cadence the progress-check rule states, in milliseconds. */
+  progressIntervalMs?: Volatile<number>
   /** Refuse a tool call whose timeout argument exceeds {@link Config.limitMs}. */
-  enforce?: boolean
+  enforce?: Volatile<boolean>
 }
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-go-wait-policy -->
@@ -6574,6 +6579,26 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-working-directory -->
 
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-workspace -->
+<a id="deepseek-aidsh-workspace"></a>
+
+## `@deepseek-ai/dsh-workspace`
+
+- `inject`: `storageDomain` · `sessionPersistence`
+- `source`: [`packages/workspace/workspace/src/index.ts:241`](../packages/workspace/workspace/src/index.ts)
+
+```ts config-catalog
+/** Workspace registry deployment policy. */
+export interface Config {
+  /**
+   * Maximum Session cwd resolutions (`realpath` and `stat`) in flight while the
+   * registry indexes Session headers. Defaults to 4.
+   */
+  readonly indexConcurrency?: number
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-workspace -->
+
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-workspace-changes -->
 <a id="deepseek-aidsh-workspace-changes"></a>
 
@@ -6752,7 +6777,6 @@ export interface Config {
 | `@deepseek-ai/dsh-user-questions` | — | [`packages/interaction/user-questions/src/index.ts`](../packages/interaction/user-questions/src/index.ts) |
 | `@deepseek-ai/dsh-webhook` | `agents` · `agentDefaultModel` · `agentPresets` · `permissionPresets` · `sessionTitle` · `workspaceRegistry` | [`packages/experimental/webhook/src/index.ts`](../packages/experimental/webhook/src/index.ts) |
 | `@deepseek-ai/dsh-working-directory-context` | `systemPrompt` · `workingDirectory` | [`packages/context/working-directory-context/src/index.ts`](../packages/context/working-directory-context/src/index.ts) |
-| `@deepseek-ai/dsh-workspace` | `storageDomain` · `sessionPersistence` | [`packages/workspace/workspace/src/index.js`](../packages/workspace/workspace/src/index.js) |
 <!-- END GENERATED config-catalog:no-config -->
 
 ## Seam 包（不可直接加载）

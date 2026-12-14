@@ -3,23 +3,23 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/extensions/go-wait-policy/README.md
 /:
-  en: 43945909a94440ad
-  zh: a34f48ebe7f0b2d5
+  en: de461202b6d23e43
+  zh: fd08e399e914a5c0
 /deepseek-ai-dsh-go-wait-policy:
-  en: 22266c2e35411fee
-  zh: 4814122fa2cc26b7
+  en: 75b0ad2370563678
+  zh: 44e2241b4aec5614
 /deepseek-ai-dsh-go-wait-policy/summary:
-  en: a5ab0d930bc55afc
-  zh: e613c86edf4bb11a
+  en: ded41757cdef8c3b
+  zh: 38284a5814521f53
 /deepseek-ai-dsh-go-wait-policy/table-of-contents:
   en: 35483a1f97ac9ea3
   zh: 5a457281a9b4db26
 /deepseek-ai-dsh-go-wait-policy/use-this-package:
-  en: a16bff66f72a83bc
-  zh: 271d18ca2c430c4c
+  en: 95c9fd12c854ecc1
+  zh: f653151db2330874
 /deepseek-ai-dsh-go-wait-policy/dev-note:
-  en: 36f3e9e472a87ca8
-  zh: f85a300ebf9067b0
+  en: 624c88a127d2fc03
+  zh: 37ebe3feff716ccf
 /deepseek-ai-dsh-go-wait-policy/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
@@ -39,5 +39,5 @@
   en: af468b9a1a2850c5
   zh: 8d7fb209266e298b
 /deepseek-ai-dsh-go-wait-policy/known-limitations-and-deferred-work:
-  en: 0d3040f1d51a3406
-  zh: 5cb74fd43b6693b2
+  en: 094a21b2a562ba8f
+  zh: f9b314683d1d3882

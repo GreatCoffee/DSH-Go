@@ -1,5 +1,5 @@
 ---
-description: "DSH-Go waiting discipline: a system-prompt section that states the three-minute cap and the thirty-second progress check, and a dispatch gate that refuses a call above the cap."
+description: "DSH-Go waiting discipline: a system-prompt section that states the wait cap and the progress-check cadence, and a dispatch gate that refuses a call above the cap. The cap, the check, and its interval are live settings on the plugin page."
 kind: "package-bundle"
 ---
 
@@ -7,13 +7,13 @@ kind: "package-bundle"
 
 English | [中文](README.zh.md)
 
-<p align="center"><b>DSH-Go waiting discipline: no single wait above three minutes, and a progress check every thirty seconds.</b></p>
+<p align="center"><b>DSH-Go waiting discipline: no single wait above three minutes by default, with a progress check every thirty seconds — both set on the plugin page.</b></p>
 
 **DSH-Go project plugin.** This package applies only to the DSH-Go portable build of DeepSeek Harness; it is part of the DSH-Go project and is developed alongside DSH-Go, not as part of the upstream DeepSeek Harness distribution. A portable build runs on models that lose long prose rules in a short context, so the waiting budget belongs where it is enforced — a prompt section and a dispatch gate beside the core, not inside it.
 
 ## Summary
 
-The row contributes a `deployment:wait-policy` system-prompt section, ordered right after the persona prefix, stating the hard rule: no single wait above 180 seconds, a progress check every 30 seconds, longer work split into 180-second batches, and background execution with `job_output`. A `tools/pre-execute` gate denies any call whose `timeoutMs` or `timeout_ms` exceeds the cap before it runs. One `limitMs` feeds both text and gate; `enforce: false` keeps the text and drops the gate.
+The row contributes a `deployment:wait-policy` system-prompt section, ordered right after the persona prefix, stating the hard rule: no single wait above the cap (180 seconds by default), a progress check every 30 seconds, longer work split into cap-length batches, and background execution with `job_output`. A `tools/pre-execute` gate denies any call whose `timeoutMs` or `timeout_ms` exceeds the cap before it runs. Four live settings drive the text and the gate together: `limitMs`, `progressCheck`, `progressIntervalMs`, and `enforce`.
 
 ## Table of Contents
 
@@ -26,18 +26,20 @@ The row contributes a `deployment:wait-policy` system-prompt section, ordered ri
 
 The bundle is built into the DSH-Go portable installation. Like every bundle in the installation, it can be switched off in the plugin manager; switching it back on needs no restart of the Host.
 
-Override the cap or the gate from a profile patch:
+Open the plugin's page in the plugin manager and edit its configuration: the longest allowed wait (`limitMs`, default 180000 ms), the periodic progress check (`progressCheck`, default on), its interval (`progressIntervalMs`, default 30000 ms), and whether the gate enforces the cap (`enforce`, default on). Edits apply to the running row immediately, with no reload and no restart. The same values can be seeded from a profile patch:
 
 ```yaml
 - id: go-wait-policy
   config:
     limitMs: 120000
+    progressCheck: true
+    progressIntervalMs: 30000
     enforce: true
 ```
 
 ## Dev Note
 
-The rule sits in two places because a prompt section is not enforcement: the section states the budget, and the `tools/pre-execute` gate rejects a call above it before the call runs, so a model that skips the prose still cannot start the wait. Both read one `limitMs`, and the section text is derived from it, so a profile that lowers the cap changes the text and the gate together.
+The rule sits in two places because a prompt section is not enforcement: the section states the budget, and the `tools/pre-execute` gate rejects a call above it before the call runs, so a model that skips the prose still cannot start the wait. Both read one `limitMs`, and the section text is derived from it, so a configuration that lowers the cap changes the text and the gate together. Every knob is a volatile schema field, which is what gives the plugin page a configuration form and lets an edit reach the running instance without reloading the row.
 
 ## Model Experience
 
@@ -68,5 +70,5 @@ Append-only and stable: the section text depends only on `limitMs`, so a fixed c
 
 ## Known Limitations and Deferred Work
 
-- The 30-second progress check is stated, not enforced; only the timeout cap is mechanical.
+- The periodic progress check is stated, not enforced; only the timeout cap is mechanical.
 - The gate reads `timeoutMs` and `timeout_ms` only. A tool that blocks without a timeout argument — or a private executor that owns its own long budget — is covered by the text alone.

@@ -48,12 +48,16 @@ export function WorkspaceId(id: string): WorkspaceId {
  * themselves.
  */
 export class WorkspaceUnknownSessionError extends Error {
+  /** The session id the registry operation named. */
+  readonly sessionId: SessionId
+
   /**
    * @param sessionId - The unknown session id.
    * @param verb - The registry operation that named the session.
    */
-  constructor(readonly sessionId: SessionId, verb: 'archive' | 'pin' | 'delete') {
+  constructor(sessionId: SessionId, verb: 'archive' | 'pin' | 'delete') {
     super(`cannot ${verb} session '${sessionId}': live sessions and session persistence hold no such session`)
+    this.sessionId = sessionId
     this.name = 'WorkspaceUnknownSessionError'
   }
 }
@@ -64,23 +68,35 @@ export class WorkspaceUnknownSessionError extends Error {
  * `activity` names what must stop before the session can be archived.
  */
 export class WorkspaceActiveSessionError extends Error {
+  /** The active session id. */
+  readonly sessionId: SessionId
+
+  /** Activity the `workspace/session-activity` providers reported, in listener order. */
+  readonly activity: readonly SessionActivity[]
+
   /**
    * @param sessionId - The active session id.
    * @param activity - The reported activity, in listener order.
    */
-  constructor(readonly sessionId: SessionId, readonly activity: readonly SessionActivity[]) {
+  constructor(sessionId: SessionId, activity: readonly SessionActivity[]) {
     super(`cannot archive session '${sessionId}': the session is active (${activity.map(entry => entry.kind).join(', ')})`)
+    this.sessionId = sessionId
+    this.activity = activity
     this.name = 'WorkspaceActiveSessionError'
   }
 }
 
 /** A pinSession request named a session currently in the archive set; pinning and archival are mutually exclusive. */
 export class WorkspaceArchivedSessionPinError extends Error {
+  /** The archived session id. */
+  readonly sessionId: SessionId
+
   /**
    * @param sessionId - The archived session id.
    */
-  constructor(readonly sessionId: SessionId) {
+  constructor(sessionId: SessionId) {
     super(`cannot pin session '${sessionId}': the session is archived`)
+    this.sessionId = sessionId
     this.name = 'WorkspaceArchivedSessionPinError'
   }
 }
@@ -98,24 +114,36 @@ export interface ActiveWorkspaceSession {
  * `sessions` lists every active member with what must stop first.
  */
 export class WorkspaceActiveSessionsError extends Error {
+  /** The Workspace whose Sessions were requested. */
+  readonly workspaceId: WorkspaceId
+
+  /** Every active member, in Workspace order. */
+  readonly sessions: readonly ActiveWorkspaceSession[]
+
   /**
    * @param workspaceId - The Workspace whose Sessions were requested.
    * @param sessions - Every active member, in Workspace order.
    */
-  constructor(readonly workspaceId: WorkspaceId, readonly sessions: readonly ActiveWorkspaceSession[]) {
+  constructor(workspaceId: WorkspaceId, sessions: readonly ActiveWorkspaceSession[]) {
     super(`cannot archive the sessions of workspace '${workspaceId}': `
       + `${String(sessions.length)} session(s) are active (${sessions.map(entry => entry.sessionId).join(', ')})`)
+    this.workspaceId = workspaceId
+    this.sessions = sessions
     this.name = 'WorkspaceActiveSessionsError'
   }
 }
 
 /** A workspace reorder named a source or anchor absent from the durable registry order. */
 export class WorkspaceOrderInvalidError extends Error {
+  /** The missing source or anchor id. */
+  readonly workspaceId: WorkspaceId
+
   /**
    * @param workspaceId - Missing source or anchor id.
    */
-  constructor(readonly workspaceId: WorkspaceId) {
+  constructor(workspaceId: WorkspaceId) {
     super(`cannot reorder unknown workspace '${workspaceId}'`)
+    this.workspaceId = workspaceId
     this.name = 'WorkspaceOrderInvalidError'
   }
 }

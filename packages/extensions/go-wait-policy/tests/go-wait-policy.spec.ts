@@ -11,7 +11,10 @@ import * as WaitPolicy from '../src/index.ts'
 const signal = new AbortController().signal
 
 /** Boot the minimal spine and the row under test; the caller adds tools and config overrides. */
-async function harness(config: WaitPolicy.Config = {}): Promise<Context> {
+/** Plain-value form of the row's schema input, as a profile entry spells it. */
+type ConfigInput = { limitMs?: number; progressCheck?: boolean; progressIntervalMs?: number; enforce?: boolean }
+
+async function harness(config: ConfigInput = {}): Promise<Context> {
   const ctx = new Context()
   await mountAgentLoopTestDependencies(ctx)
   await ctx.plugin(WaitPolicy, config)
@@ -49,6 +52,30 @@ describe('go-wait-policy prompt section', () => {
   it('formats the denial reason with the tool name, request, and cap', () => {
     expect(WaitPolicy.denialReason('pwsh', 600_000, 180_000))
       .toContain('pwsh requested 600000 ms, above the 180000 ms single-wait cap')
+  })
+
+  it('omits the progress-check rule when the check is switched off', async () => {
+    const ctx = await harness({ progressCheck: false })
+    const text = renderPrompt(await ctx.systemPrompt.assemble())
+    expect(text).not.toContain('check progress at least every')
+    expect(text).toContain('must be split into consecutive batches of at most 180 seconds each.')
+  })
+
+  it('states the configured progress interval', async () => {
+    const ctx = await harness({ progressIntervalMs: 60_000 })
+    const text = renderPrompt(await ctx.systemPrompt.assemble())
+    expect(text).toContain('check progress at least every 60 seconds')
+  })
+
+  it('omits the gate warning when enforcement is off', async () => {
+    const ctx = await harness({ enforce: false })
+    const text = renderPrompt(await ctx.systemPrompt.assemble())
+    expect(text).not.toContain('is rejected before it runs')
+  })
+
+  it('drops the progress clause from the denial reason when the check is off', () => {
+    expect(WaitPolicy.denialReason('pwsh', 600_000, 180_000, { progressCheck: false }))
+      .not.toContain('checking progress')
   })
 })
 

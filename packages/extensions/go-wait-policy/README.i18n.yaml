@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/extensions/go-wait-policy/README.md
 /:
-  en: de461202b6d23e43
-  zh: fd08e399e914a5c0
+  en: 2ff0beb267eee8a5
+  zh: 2e7347ff6b586143
 /deepseek-ai-dsh-go-wait-policy:
-  en: 75b0ad2370563678
-  zh: 44e2241b4aec5614
+  en: 2ea4c77729e58e34
+  zh: 6ad894070d4f48a3
 /deepseek-ai-dsh-go-wait-policy/summary:
   en: ded41757cdef8c3b
   zh: 38284a5814521f53
@@ -15,11 +15,11 @@
   en: 35483a1f97ac9ea3
   zh: 5a457281a9b4db26
 /deepseek-ai-dsh-go-wait-policy/use-this-package:
-  en: 95c9fd12c854ecc1
-  zh: f653151db2330874
+  en: f0c67a62f0574c82
+  zh: 6d43016a0e0a679e
 /deepseek-ai-dsh-go-wait-policy/dev-note:
-  en: 624c88a127d2fc03
-  zh: 37ebe3feff716ccf
+  en: f86142eb762b0d2a
+  zh: d8403612e6368934
 /deepseek-ai-dsh-go-wait-policy/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90

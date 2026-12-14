@@ -1,5 +1,5 @@
 ---
-description: "DSH-Go waiting discipline: a system-prompt section that states the wait cap and the progress-check cadence, and a dispatch gate that refuses a call above the cap. The cap, the check, and its interval are live settings on the plugin page."
+description: "DSH-Go waiting discipline: a system-prompt section that states the wait cap and the progress-check cadence, and a dispatch gate that refuses a call above the cap. The cap, the check, and its interval are live settings in a Settings section."
 kind: "package-bundle"
 ---
 
@@ -7,7 +7,7 @@ kind: "package-bundle"
 
 English | [中文](README.zh.md)
 
-<p align="center"><b>DSH-Go waiting discipline: no single wait above three minutes by default, with a progress check every thirty seconds — both set on the plugin page.</b></p>
+<p align="center"><b>DSH-Go waiting discipline: no single wait above three minutes by default, with a progress check every thirty seconds — both editable from Settings.</b></p>
 
 **DSH-Go project plugin.** This package applies only to the DSH-Go portable build of DeepSeek Harness; it is part of the DSH-Go project and is developed alongside DSH-Go, not as part of the upstream DeepSeek Harness distribution. A portable build runs on models that lose long prose rules in a short context, so the waiting budget belongs where it is enforced — a prompt section and a dispatch gate beside the core, not inside it.
 
@@ -26,7 +26,7 @@ The row contributes a `deployment:wait-policy` system-prompt section, ordered ri
 
 The bundle is built into the DSH-Go portable installation. Like every bundle in the installation, it can be switched off in the plugin manager; switching it back on needs no restart of the Host.
 
-Open the plugin's page in the plugin manager and edit its configuration: the longest allowed wait (`limitMs`, default 180000 ms), the periodic progress check (`progressCheck`, default on), its interval (`progressIntervalMs`, default 30000 ms), and whether the gate enforces the cap (`enforce`, default on). Edits apply to the running row immediately, with no reload and no restart. The same values can be seeded from a profile patch:
+Open **Settings → 等待纪律 / Waiting discipline** and edit its four controls: the longest allowed wait (`limitMs`, default 180000 ms), the periodic progress check (`progressCheck`, default on), its interval (`progressIntervalMs`, default 30000 ms), and whether the gate enforces the cap (`enforce`, default on). Each edit writes the profile's configuration patch and applies to the running row immediately, with no reload and no restart. The same values can be seeded from that patch:
 
 ```yaml
 - id: go-wait-policy
@@ -39,7 +39,7 @@ Open the plugin's page in the plugin manager and edit its configuration: the lon
 
 ## Dev Note
 
-The rule sits in two places because a prompt section is not enforcement: the section states the budget, and the `tools/pre-execute` gate rejects a call above it before the call runs, so a model that skips the prose still cannot start the wait. Both read one `limitMs`, and the section text is derived from it, so a configuration that lowers the cap changes the text and the gate together. Every knob is a volatile schema field, which is what gives the plugin page a configuration form and lets an edit reach the running instance without reloading the row.
+The rule sits in two places because a prompt section is not enforcement: the section states the budget, and the `tools/pre-execute` gate rejects a call above it before the call runs, so a model that skips the prose still cannot start the wait. Both read one `limitMs`, and the section text is derived from it, so a configuration that lowers the cap changes the text and the gate together. Every knob is a volatile schema field, which is what lets the Settings section write straight to the running instance without reloading the row.
 
 ## Model Experience
 

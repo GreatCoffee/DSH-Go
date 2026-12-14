@@ -1,0 +1,61 @@
+/* Waiting-discipline Settings section. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.intro {
+  margin: 0 0 8px;
+  color: var(--dsh-color-text-secondary, #6b6b6b);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--dsh-color-border-subtle, #ececec);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 14px;
+}
+
+.hint {
+  color: var(--dsh-color-text-secondary, #6b6b6b);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.input {
+  width: 112px;
+  padding: 4px 8px;
+  border: 1px solid var(--dsh-color-border, #d0d0d0);
+  border-radius: 6px;
+  font: inherit;
+  text-align: right;
+}
+
+.error {
+  margin: 4px 0 0;
+  color: var(--dsh-color-danger, #c0392b);
+  font-size: 12px;
+}
+
+.unavailable {
+  margin: 0;
+  color: var(--dsh-color-text-secondary, #6b6b6b);
+  font-size: 13px;
+}
